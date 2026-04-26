@@ -1,0 +1,1164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Serenity Voice – Mental Health Analysis</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Nunito:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<style>
+:root{
+  --sage:#7c9e8f;--sage-l:#a8c5b8;--sage-d:#4a7a6b;
+  --cream:#faf8f4;--warm:#f5f0e8;--ink:#1a1f2e;--ink-l:#4a5568;
+  --mist:#e8eeeb;--gold:#c9a84c;--rose:#c97b7b;--sky:#6b9bbf;
+  --fd:'Playfair Display',serif;--fb:'Nunito',sans-serif;
+  --sh:0 4px 24px rgba(26,31,46,.08);--shc:0 8px 40px rgba(26,31,46,.12);
+  --r:20px;--rs:12px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--fb);background:var(--cream);color:var(--ink);overflow-x:hidden}
+.page{display:none;min-height:100vh;flex-direction:column}
+.page.active{display:flex}
+
+/* NAV */
+nav{display:flex;align-items:center;justify-content:space-between;padding:1.1rem 2.5rem;
+background:rgba(250,248,244,.94);backdrop-filter:blur(14px);
+border-bottom:1px solid rgba(124,158,143,.15);position:sticky;top:0;z-index:100}
+.brand{display:flex;align-items:center;gap:.6rem;cursor:pointer;text-decoration:none}
+.brand-icon{width:36px;height:36px;background:linear-gradient(135deg,var(--sage),var(--sage-d));
+border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1.1rem}
+.brand-name{font-family:var(--fd);font-size:1.2rem;font-weight:700;color:var(--ink)}
+.nav-r{display:flex;align-items:center;gap:.7rem}
+.btn-nav{font-family:var(--fb);font-weight:700;font-size:.83rem;padding:.5rem 1.2rem;
+border-radius:9px;cursor:pointer;border:none;transition:all .2s}
+.btn-out{background:transparent;border:1.5px solid var(--sage);color:var(--sage-d)}
+.btn-out:hover{background:var(--sage);color:#fff}
+.btn-sol{background:var(--sage-d);color:#fff}
+.btn-sol:hover{background:var(--ink);transform:translateY(-1px)}
+
+/* LANDING */
+.hero{flex:1;display:grid;grid-template-columns:1fr 1fr;min-height:calc(100vh - 68px)}
+.hero-l{display:flex;flex-direction:column;justify-content:center;padding:5rem 4rem 5rem 5rem}
+.tag{display:inline-flex;align-items:center;gap:.5rem;background:rgba(124,158,143,.1);
+border:1px solid rgba(124,158,143,.3);color:var(--sage-d);font-size:.72rem;font-weight:700;
+letter-spacing:1.5px;text-transform:uppercase;padding:.38rem .85rem;border-radius:50px;
+margin-bottom:1.8rem;width:fit-content}
+h1{font-family:var(--fd);font-size:clamp(2.2rem,3.8vw,3.6rem);font-weight:900;
+line-height:1.1;letter-spacing:-1.5px;margin-bottom:1.4rem}
+h1 em{font-style:italic;color:var(--sage-d)}
+.hero-desc{font-size:.95rem;line-height:1.75;color:var(--ink-l);margin-bottom:2.2rem;max-width:420px}
+.cta{display:flex;gap:1rem;flex-wrap:wrap}
+.btn-p{font-family:var(--fb);font-weight:700;font-size:.88rem;padding:.85rem 1.8rem;
+background:var(--sage-d);color:#fff;border:none;border-radius:var(--rs);cursor:pointer;
+transition:all .25s;box-shadow:0 4px 16px rgba(74,122,107,.3)}
+.btn-p:hover{background:var(--ink);transform:translateY(-2px)}
+.btn-s{font-family:var(--fb);font-weight:600;font-size:.88rem;padding:.85rem 1.8rem;
+background:#fff;color:var(--ink);border:1.5px solid var(--mist);border-radius:var(--rs);
+cursor:pointer;transition:all .25s}
+.btn-s:hover{border-color:var(--sage-l);background:var(--mist)}
+.stats{display:flex;gap:2rem;margin-top:2.5rem;padding-top:2rem;
+border-top:1px solid rgba(124,158,143,.2)}
+.sn{font-family:var(--fd);font-size:1.7rem;font-weight:700;color:var(--ink);line-height:1}
+.sl{font-size:.75rem;color:var(--ink-l);margin-top:.2rem}
+.hero-r{background:linear-gradient(145deg,var(--mist),var(--warm));display:flex;
+align-items:center;justify-content:center;padding:4rem;position:relative;overflow:hidden}
+.hero-r::before{content:'';position:absolute;width:400px;height:400px;border-radius:50%;
+background:radial-gradient(circle,rgba(124,158,143,.18) 0,transparent 70%);
+top:50%;left:50%;transform:translate(-50%,-50%)}
+.hvc{background:#fff;border-radius:24px;padding:2rem;width:320px;box-shadow:var(--shc);position:relative;z-index:1}
+.hvc-hd{display:flex;align-items:center;gap:.8rem;margin-bottom:1.5rem}
+.av{width:42px;height:42px;background:linear-gradient(135deg,var(--sage-l),var(--sage-d));
+border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.2rem}
+.hvc-name{font-weight:700;font-size:.88rem}
+.hvc-role{font-size:.72rem;color:var(--ink-l)}
+.ring-wrap{position:relative;width:110px;height:110px;margin:1.2rem auto .5rem}
+.rsvg{width:110px;height:110px;transform:rotate(-90deg)}
+.rbg{fill:none;stroke:var(--mist);stroke-width:8}
+.rfill{fill:none;stroke:var(--sage-d);stroke-width:8;stroke-linecap:round;
+stroke-dasharray:283;stroke-dashoffset:70;transition:stroke-dashoffset 1.5s ease}
+.rtxt{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);text-align:center}
+.rscore{font-family:var(--fd);font-size:1.7rem;font-weight:700;color:var(--ink);line-height:1}
+.rlbl{font-size:.6rem;color:var(--ink-l)}
+.pills{display:flex;justify-content:space-between;gap:.4rem;margin-top:.8rem}
+.pill{flex:1;text-align:center;padding:.45rem .2rem;border-radius:9px;font-size:.68rem;font-weight:700}
+.pc{background:rgba(107,155,191,.1);color:var(--sky)}
+.ph{background:rgba(201,168,76,.1);color:var(--gold)}
+.pn{background:rgba(124,158,143,.1);color:var(--sage-d)}
+.feat-strip{background:var(--ink);padding:3.5rem 5rem;display:grid;
+grid-template-columns:repeat(3,1fr);gap:3rem}
+.fi{color:#fff}
+.fi-icon{width:46px;height:46px;background:rgba(124,158,143,.18);border-radius:13px;
+display:flex;align-items:center;justify-content:center;font-size:1.3rem;margin-bottom:.9rem}
+.ft{font-family:var(--fd);font-size:1.05rem;font-weight:700;margin-bottom:.5rem}
+.fd-{font-size:.8rem;color:rgba(255,255,255,.55);line-height:1.7}
+
+/* AUTH */
+.auth-pg{flex:1;display:flex;align-items:center;justify-content:center;
+padding:2.5rem 1.5rem;background:linear-gradient(150deg,var(--cream) 60%,var(--mist) 100%)}
+.ac{background:#fff;border-radius:28px;padding:2.5rem;width:100%;max-width:460px;
+box-shadow:var(--shc);border:1px solid rgba(124,158,143,.15)}
+.at{font-family:var(--fd);font-size:1.6rem;font-weight:700;margin-bottom:.35rem}
+.as{font-size:.83rem;color:var(--ink-l);margin-bottom:1.8rem}
+.demo-hint{background:rgba(107,155,191,.07);border:1px solid rgba(107,155,191,.2);
+border-radius:10px;padding:.7rem 1rem;font-size:.78rem;color:var(--sky);
+margin-bottom:1.4rem;display:flex;align-items:flex-start;gap:.5rem;line-height:1.5}
+.role-grid{display:grid;grid-template-columns:1fr 1fr;gap:.8rem;margin-bottom:1.4rem}
+.role-btn{padding:.9rem;border-radius:var(--rs);border:2px solid var(--mist);
+background:var(--cream);cursor:pointer;text-align:center;transition:all .2s;font-family:var(--fb)}
+.role-btn:hover{border-color:var(--sage-l)}
+.role-btn.sel{border-color:var(--sage-d);background:rgba(124,158,143,.07)}
+.ri{font-size:1.4rem;margin-bottom:.35rem}
+.rl{font-size:.8rem;font-weight:700;color:var(--ink)}
+.rd{font-size:.68rem;color:var(--ink-l);margin-top:.15rem}
+.fg{margin-bottom:1.1rem}
+.fl{display:block;font-size:.75rem;font-weight:700;color:var(--ink-l);margin-bottom:.45rem;
+text-transform:uppercase;letter-spacing:.5px}
+.fi_{width:100%;padding:.8rem 1rem;border:1.5px solid var(--mist);border-radius:var(--rs);
+font-family:var(--fb);font-size:.88rem;color:var(--ink);background:var(--cream);
+transition:border-color .2s;outline:none}
+.fi_:focus{border-color:var(--sage);background:#fff}
+.frow{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.bf{width:100%;padding:.95rem;background:var(--sage-d);color:#fff;border:none;
+border-radius:var(--rs);font-family:var(--fb);font-size:.92rem;font-weight:700;
+cursor:pointer;transition:all .2s;margin-top:.4rem}
+.bf:hover{background:var(--ink);transform:translateY(-1px)}
+.asw{text-align:center;font-size:.8rem;color:var(--ink-l);margin-top:1.1rem}
+.asw a{color:var(--sage-d);font-weight:700;cursor:pointer}
+
+/* DASHBOARD */
+.dl{display:flex;flex:1;min-height:calc(100vh - 68px)}
+.sb{width:230px;background:#fff;border-right:1px solid rgba(124,158,143,.13);
+padding:1.8rem 1rem;display:flex;flex-direction:column;gap:.25rem;flex-shrink:0}
+.sb-lbl{font-size:.62rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;
+color:var(--ink-l);opacity:.5;padding:.45rem .7rem .25rem;margin-top:.4rem}
+.si{display:flex;align-items:center;gap:.65rem;padding:.65rem .85rem;border-radius:10px;
+cursor:pointer;transition:all .2s;font-size:.84rem;font-weight:600;color:var(--ink-l);
+border:none;background:none;font-family:var(--fb);width:100%;text-align:left}
+.si:hover{background:var(--mist);color:var(--ink)}
+.si.active{background:rgba(124,158,143,.11);color:var(--sage-d)}
+.si.lo{color:var(--rose);margin-top:auto}
+.si.lo:hover{background:rgba(201,123,123,.07)}
+.sic{font-size:1rem;width:20px;text-align:center}
+.mc{flex:1;background:var(--cream);overflow-y:auto;padding:2.2rem 2.8rem}
+.ph_{margin-bottom:1.8rem}
+.pt{font-family:var(--fd);font-size:1.7rem;font-weight:700;letter-spacing:-.5px}
+.ps{font-size:.83rem;color:var(--ink-l);margin-top:.25rem}
+.card{background:#fff;border-radius:var(--r);padding:1.7rem;
+border:1px solid rgba(124,158,143,.11);box-shadow:var(--sh)}
+.ct{font-family:var(--fd);font-size:.95rem;font-weight:700;margin-bottom:1.1rem;
+display:flex;align-items:center;gap:.45rem}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:1.4rem}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:1.3rem}
+.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:1.1rem}
+.stk{display:flex;flex-direction:column;gap:1.4rem}
+.sc_{background:#fff;border-radius:var(--rs);padding:1.2rem 1.4rem;
+border:1px solid rgba(124,158,143,.11);box-shadow:var(--sh)}
+.sci{font-size:1.4rem;margin-bottom:.7rem}
+.scv{font-family:var(--fd);font-size:1.7rem;font-weight:700;color:var(--ink);line-height:1}
+.scl{font-size:.75rem;color:var(--ink-l);margin-top:.25rem}
+
+/* RECORD */
+.rh{text-align:center;padding:2.5rem 2rem}
+.mic{width:96px;height:96px;border-radius:50%;background:linear-gradient(135deg,var(--sage),var(--sage-d));
+border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:2.4rem;
+margin:0 auto 1.4rem;box-shadow:0 8px 32px rgba(74,122,107,.35);transition:all .3s}
+.mic:hover{transform:scale(1.06)}
+.mic.rec{background:linear-gradient(135deg,var(--rose),#a05050);animation:mpulse 1.5s infinite}
+@keyframes mpulse{0%,100%{box-shadow:0 8px 32px rgba(201,123,123,.35)}
+50%{box-shadow:0 12px 48px rgba(201,123,123,.6)}}
+.wviz{height:60px;display:flex;align-items:center;justify-content:center;gap:3px;
+margin:1rem 0;opacity:0;transition:opacity .3s}
+.wviz.on{opacity:1}
+.wb{width:4px;border-radius:2px;background:var(--sage);animation:wave .7s ease-in-out infinite alternate}
+@keyframes wave{from{height:5px;opacity:.4}to{height:46px;opacity:1}}
+.tdis{font-family:var(--fd);font-size:2.4rem;font-weight:700;color:var(--sage-d);
+letter-spacing:2px;margin:1rem 0}
+.rtl{font-family:var(--fd);font-size:1.3rem;font-weight:700;margin-bottom:.4rem}
+.rdesc{font-size:.82rem;color:var(--ink-l);max-width:380px;margin:0 auto .4rem;line-height:1.7}
+
+/* SCORE RING */
+.sdis{text-align:center;padding:1.8rem 0}
+.sring{position:relative;width:150px;height:150px;margin:0 auto .9rem}
+.ssvg{width:150px;height:150px;transform:rotate(-90deg)}
+.sbg{fill:none;stroke:var(--mist);stroke-width:10}
+.sfill{fill:none;stroke-width:10;stroke-linecap:round;stroke-dasharray:408;
+stroke-dashoffset:408;transition:stroke-dashoffset 2s cubic-bezier(.4,0,.2,1)}
+.sin{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);text-align:center}
+.snum{font-family:var(--fd);font-size:2.2rem;font-weight:900;line-height:1}
+.smax{font-size:.72rem;color:var(--ink-l)}
+.slbl{font-family:var(--fd);font-size:1.15rem;font-weight:700;margin-bottom:.35rem}
+
+/* EMOTION BARS */
+.ebl{display:flex;flex-direction:column;gap:.75rem}
+.ebi{display:flex;align-items:center;gap:.9rem;font-size:.8rem}
+.ebn{width:78px;font-weight:600;color:var(--ink-l);text-transform:capitalize}
+.ebt{flex:1;height:7px;background:var(--mist);border-radius:4px;overflow:hidden}
+.ebf{height:100%;border-radius:4px;transition:width 1s ease}
+.ebp{width:34px;text-align:right;font-weight:700;font-size:.75rem}
+
+/* TABLE */
+.ht{width:100%;border-collapse:collapse}
+.ht th{text-align:left;font-size:.7rem;font-weight:700;letter-spacing:1px;text-transform:uppercase;
+color:var(--ink-l);opacity:.55;padding:.65rem .9rem;border-bottom:1px solid var(--mist)}
+.ht td{padding:.9rem .9rem;font-size:.83rem;border-bottom:1px solid rgba(232,238,235,.55);vertical-align:middle}
+.ht tr:last-child td{border-bottom:none}
+.ht tr:hover td{background:rgba(232,238,235,.25)}
+.badge{display:inline-block;padding:.22rem .65rem;border-radius:50px;
+font-size:.7rem;font-weight:700;text-transform:capitalize}
+.bl{background:rgba(124,158,143,.13);color:var(--sage-d)}
+.bm{background:rgba(201,168,76,.13);color:var(--gold)}
+.bh{background:rgba(201,123,123,.13);color:var(--rose)}
+
+/* PROFILE */
+.phc{background:linear-gradient(135deg,var(--sage-d),var(--ink));color:#fff;
+border-radius:var(--r);padding:2.3rem;display:flex;align-items:center;gap:1.7rem;margin-bottom:1.4rem}
+.pav{width:68px;height:68px;background:rgba(255,255,255,.15);border-radius:50%;
+display:flex;align-items:center;justify-content:center;font-size:1.9rem;flex-shrink:0}
+.pnm{font-family:var(--fd);font-size:1.4rem;font-weight:700;margin-bottom:.25rem}
+.pro{opacity:.65;font-size:.82rem}
+.pgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:0}
+.pf{padding:.9rem 0;border-bottom:1px solid var(--mist)}
+.pf:nth-last-child(-n+2){border-bottom:none}
+.pfl{font-size:.7rem;font-weight:700;color:var(--ink-l);opacity:.55;text-transform:uppercase;
+letter-spacing:.5px;margin-bottom:.25rem}
+.pfv{font-size:.88rem;font-weight:600;color:var(--ink)}
+
+/* PATIENT ROW */
+.pr{display:flex;align-items:center;gap:.9rem;padding:.9rem;border-radius:10px;
+cursor:pointer;transition:background .2s;border-bottom:1px solid rgba(232,238,235,.55)}
+.pr:last-child{border-bottom:none}
+.pr:hover{background:var(--mist)}
+.prav{width:38px;height:38px;border-radius:50%;display:flex;align-items:center;
+justify-content:center;font-size:1rem;flex-shrink:0;background:rgba(124,158,143,.1)}
+.prin{flex:1}
+.prnm{font-weight:700;font-size:.86rem}
+.prmt{font-size:.73rem;color:var(--ink-l);margin-top:.1rem}
+.prscore{font-family:var(--fd);font-size:1.2rem;font-weight:700}
+
+/* TOAST */
+.toast{position:fixed;bottom:1.8rem;right:1.8rem;background:var(--ink);color:#fff;
+padding:.9rem 1.4rem;border-radius:var(--rs);font-size:.83rem;font-weight:600;
+box-shadow:var(--shc);z-index:999;transform:translateY(100px);opacity:0;
+transition:all .3s cubic-bezier(.4,0,.2,1)}
+.toast.on{transform:translateY(0);opacity:1}
+
+/* RESULT PANEL */
+#rp{display:none}
+#rp.show{display:block;animation:fu .5s ease forwards}
+@keyframes fu{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+
+/* ERROR */
+.err{color:var(--rose);font-size:.8rem;margin-top:.7rem;display:none}
+
+canvas{max-width:100%}
+
+/* Tabs for doctor analysis */
+.tab-bar{display:flex;gap:.4rem;margin-bottom:1.2rem;flex-wrap:wrap}
+.tab{font-family:var(--fb);font-size:.78rem;font-weight:700;padding:.45rem 1rem;
+border-radius:8px;border:1.5px solid var(--mist);background:var(--cream);
+cursor:pointer;transition:all .2s;color:var(--ink-l)}
+.tab.active{background:var(--sage-d);color:#fff;border-color:var(--sage-d)}
+
+.note-area{width:100%;padding:.8rem;border:1.5px solid var(--mist);border-radius:10px;
+font-family:var(--fb);font-size:.83rem;resize:vertical;min-height:80px;outline:none}
+.note-area:focus{border-color:var(--sage)}
+</style>
+</head>
+<body>
+
+<!-- ══════════════ LANDING ══════════════ -->
+<div class="page active" id="pg-land">
+  <nav>
+    <div class="brand" onclick="show('pg-land')">
+      <div class="brand-icon">🎙️</div>
+      <span class="brand-name">Serenity Voice</span>
+    </div>
+    <div class="nav-r">
+      <button class="btn-nav btn-out" onclick="show('pg-login')">Sign In</button>
+      <button class="btn-nav btn-sol" onclick="show('pg-signup')">Get Started</button>
+    </div>
+  </nav>
+  <section class="hero">
+    <div class="hero-l">
+      <div class="tag">🧠 Mental Wellness Tool </div>
+      <h1>Your Voice<br/>Reveals Your<br/><em>Inner Calm</em></h1>
+      <p class="hero-desc">Serenity Voice analyses your vocal patterns using advanced ML trained on the RAVDESS dataset to detect 8 emotional states, generate wellness scores, and connect you with mental health professionals.</p>
+      <div class="cta">
+        <button class="btn-p" onclick="show('pg-signup')">Start Analysis →</button>
+        <button class="btn-s" onclick="show('pg-login')">Sign In</button>
+      </div>
+      <div class="stats">
+        <div><div class="sn">8</div><div class="sl">Emotions Detected</div></div>
+        <div><div class="sn">93%</div><div class="sl">Model Accuracy</div></div>
+        <div><div class="sn">RAVDESS</div><div class="sl">Dataset Trained On</div></div>
+      </div>
+    </div>
+    <div class="hero-r">
+      <div class="hvc">
+        <div class="hvc-hd">
+          <div class="av">👩</div>
+          <div><div class="hvc-name">Priya Sharma</div><div class="hvc-role">Patient · Last session today</div></div>
+        </div>
+        <div style="text-align:center">
+          <div class="ring-wrap">
+            <svg class="rsvg" viewBox="0 0 100 100"><circle class="rbg" cx="50" cy="50" r="45"/>
+            <circle class="rfill" cx="50" cy="50" r="45"/></svg>
+            <div class="rtxt"><div class="rscore">74</div><div class="rlbl">/100</div></div>
+          </div>
+          <div style="font-size:.78rem;font-weight:700;color:var(--sage-d)">Wellness Score</div>
+        </div>
+        <div class="pills">
+          <div class="pill pc">😌 Calm</div>
+          <div class="pill ph">😊 Happy</div>
+          <div class="pill pn">😐 Neutral</div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="feat-strip">
+    <div class="fi"><div class="fi-icon">🎙️</div><div class="ft">Voice Analysis</div>
+    <div class="fd-">MFCC, Chroma & Mel-spectrogram features extracted in real-time to detect 8 emotional states with confidence scores.</div></div>
+    <div class="fi"><div class="fi-icon">📊</div><div class="ft">Wellness Scoring</div>
+    <div class="fd-">Each session generates a 0–100 score with emotion breakdown and trend comparison across all past sessions.</div></div>
+    <div class="fi"><div class="fi-icon">👨‍⚕️</div><div class="ft">Doctor Network</div>
+    <div class="fd-">Mental health professionals review voice reports, track patient progress, and add clinical notes directly in the portal.</div></div>
+  </section>
+</div>
+
+<!-- ══════════════ LOGIN ══════════════ -->
+<div class="page" id="pg-login">
+  <nav>
+    <div class="brand" onclick="show('pg-land')">
+      <div class="brand-icon">🎙️</div><span class="brand-name">Serenity Voice</span>
+    </div>
+  </nav>
+  <div class="auth-pg">
+    <div class="ac">
+      <div class="at">Welcome back</div>
+      <div class="as">Sign in to your wellness dashboard</div>
+      <div class="fg"><label class="fl">Email</label>
+        <input class="fi_" type="email" id="liEmail" placeholder="you@example.com"/></div>
+      <div class="fg"><label class="fl">Password</label>
+        <input class="fi_" type="password" id="liPass" placeholder="••••••"/></div>
+      <button class="bf" onclick="doLogin()">Sign In →</button>
+      <div class="err" id="liErr">Invalid credentials. Check demo hints above.</div>
+      <div class="asw">No account? <a onclick="show('pg-signup')">Create one</a></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════ SIGN UP ══════════════ -->
+<div class="page" id="pg-signup">
+  <nav>
+    <div class="brand" onclick="show('pg-land')">
+      <div class="brand-icon">🎙️</div><span class="brand-name">Serenity Voice</span>
+    </div>
+  </nav>
+  <div class="auth-pg" style="padding-top:1.2rem;padding-bottom:1.2rem">
+    <div class="ac">
+      <div class="at">Create Account</div>
+      <div class="as">Join Serenity Voice to begin your journey</div>
+      <div class="fg">
+        <div class="fl">I am a</div>
+        <div class="role-grid">
+          <div class="role-btn sel" id="rp-patient" onclick="selRole('patient')">
+            <div class="ri">🧑‍💼</div><div class="rl">Patient</div>
+            <div class="rd">Analyse my voice & track wellness</div>
+          </div>
+          <div class="role-btn" id="rp-doctor" onclick="selRole('doctor')">
+            <div class="ri">👨‍⚕️</div><div class="rl">Doctor</div>
+            <div class="rd">Monitor patients & view reports</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="fg"><label class="fl">Full Name</label>
+        <input class="fi_" type="text" id="su-name" placeholder="e.g. Priya Sharma"/></div>
+      <div class="frow">
+        <div class="fg"><label class="fl">Age</label>
+          <input class="fi_" type="number" id="su-age" placeholder="e.g. 28"/></div>
+        <div class="fg"><label class="fl">Contact</label>
+          <input class="fi_" type="tel" id="su-contact" placeholder="+91 XXXXX XXXXX"/></div>
+      </div>
+      <div class="fg"><label class="fl">Email</label>
+        <input class="fi_" type="email" id="su-email" placeholder="you@example.com"/></div>
+      <div class="frow">
+        <div class="fg"><label class="fl">Password</label>
+          <input class="fi_" type="password" id="su-pass" placeholder="••••"/></div>
+        <div class="fg"><label class="fl">Confirm</label>
+          <input class="fi_" type="password" id="su-conf" placeholder="••••"/></div>
+      </div>
+
+      <!-- Patient only — doctor selector -->
+      <div class="fg" id="su-doc-wrap" style="display:block">
+        <label class="fl">Select Your Doctor</label>
+        <select class="fi_" id="su-doctor" style="cursor:pointer">
+          <option value="">— Choose a doctor —</option>
+        </select>
+      </div>
+
+      <!-- Doctor only — professional fields -->
+      <div id="su-doc-fields" style="display:none">
+        <div class="fg"><label class="fl">Specialisation</label>
+          <input class="fi_" type="text" id="su-spec" placeholder="e.g. Clinical Psychology"/></div>
+        <div class="fg"><label class="fl">Hospital / Clinic</label>
+          <input class="fi_" type="text" id="su-hosp" placeholder="e.g. Apollo Hospital, Mumbai"/></div>
+        <div class="fg"><label class="fl">Years of Experience</label>
+          <input class="fi_" type="number" id="su-exp" placeholder="e.g. 8"/></div>
+      </div>
+
+      <button class="bf" onclick="doSignup()">Create Account →</button>
+      <div class="asw">Have an account? <a onclick="show('pg-login')">Sign in</a></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════ PATIENT DASHBOARD ══════════════ -->
+<div class="page" id="pg-patient">
+  <nav>
+    <div class="brand"><div class="brand-icon">🎙️</div><span class="brand-name">Serenity Voice</span></div>
+    <div style="font-size:.8rem;color:var(--ink-l)">Welcome, <strong id="ptGreet">Demo Patient</strong></div>
+  </nav>
+  <div class="dl">
+    <aside class="sb">
+      <div class="sb-lbl">Patient</div>
+      <button class="si active" id="pn-rec" onclick="pSec('rec')"><span class="sic">🎙️</span>Voice Journal</button>
+      <button class="si" id="pn-hist" onclick="pSec('hist')"><span class="sic">📋</span>History</button>
+      <button class="si" id="pn-prof" onclick="pSec('prof')"><span class="sic">👤</span>My Profile</button>
+      <div style="flex:1"></div>
+      <button class="si lo" onclick="doLogout()"><span class="sic">🚪</span>Logout</button>
+    </aside>
+    <main class="mc">
+
+      <!-- RECORD -->
+      <div id="ps-rec">
+        <div class="ph_"><div class="pt">Voice Journal</div>
+        <div class="ps">Record your voice for an emotional wellness analysis</div></div>
+        <div class="g4" style="margin-bottom:1.4rem">
+          <div class="sc_"><div class="sci">📅</div><div class="scv" id="ps-total">0</div><div class="scl">Sessions Total</div></div>
+         <div class="sc_"><div class="sci">📈</div><div class="scv" id="ps-avg">0</div><div class="scl">Avg Wellness Score</div></div>
+         <div class="sc_"><div class="sci">🔥</div><div class="scv" id="ps-streak">0</div><div class="scl">Day Streak</div></div>
+         <div class="sc_"><div class="sci">😌</div><div class="scv" id="ps-topemo">—</div><div class="scl">Top Emotion</div></div>
+        </div>
+        <div class="g2">
+          <div class="card">
+            <div class="ct">🎙️ Record Now</div>
+            <div class="rh">
+              <button class="mic" id="micBtn" onclick="toggleRec()">🎙️</button>
+              <div class="wviz" id="wviz"></div>
+              <div class="tdis" id="tdisp">2:00</div>
+              <div class="rtl" id="recLbl">Ready to Record</div>
+              <div class="rdesc">Speak naturally for up to 2 minutes. Your voice patterns will be analysed.</div>
+              <div id="stopWrap" style="display:none;margin-top:.8rem">
+                <button class="btn-s" onclick="stopRec()">⏹ Stop &amp; Analyse</button>
+              </div>
+            </div>
+          </div>
+          <div id="rp">
+            <div class="card" style="margin-bottom:1.2rem">
+              <div class="ct">🎯 Wellness Score</div>
+              <div class="sdis">
+                <div class="sring">
+                  <svg class="ssvg" viewBox="0 0 140 140">
+                    <circle class="sbg" cx="70" cy="70" r="65"/>
+                    <circle class="sfill" id="sr" cx="70" cy="70" r="65"/>
+                  </svg>
+                  <div class="sin">
+                    <div class="snum" id="snum" style="color:var(--sage-d)">--</div>
+                    <div class="smax">/100</div>
+                  </div>
+                </div>
+                <div class="slbl" id="slbl">-</div>
+                <div style="font-size:.8rem;color:var(--ink-l);max-width:260px;margin:0 auto" id="sadv"></div>
+              </div>
+            </div>
+            <div class="card">
+              <div class="ct">📊 Emotion Breakdown</div>
+              <div class="ebl" id="eBars"></div>
+            </div>
+          </div>
+        </div>
+        <div class="card" style="margin-top:1.4rem">
+          <div class="ct">📈 Wellness Trend — Last 7 Sessions</div>
+          <canvas id="trendCh" height="90"></canvas>
+        </div>
+      </div>
+
+      <!-- HISTORY -->
+      <div id="ps-hist" style="display:none">
+        <div class="ph_"><div class="pt">Analysis History</div>
+        <div class="ps">Review your past voice wellness recordings</div></div>
+        <div class="card">
+          <table class="ht">
+            <thead><tr><th>Date &amp; Time</th><th>Emotion</th><th>Score</th><th>Risk</th><th>Duration</th></tr></thead>
+            <tbody id="ptHistBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- PROFILE -->
+      <div id="ps-prof" style="display:none">
+        <div class="ph_"><div class="pt">My Profile</div></div>
+        <div class="phc">
+          <div class="pav">🧑‍💼</div>
+          <div><div class="pnm">Demo Patient</div><div class="pro">Patient Account · Serenity Voice</div></div>
+        </div>
+        <div class="card">
+          <div class="ct">👤 Personal Information</div>
+          <div class="pgrid">
+            <div class="pf"><div class="pfl">Email</div><div class="pfv">abc@gmail.com</div></div>
+            <div class="pf"><div class="pfl">Age</div><div class="pfv">28 years</div></div>
+            <div class="pf"><div class="pfl">Contact</div><div class="pfv">+91 98765 43210</div></div>
+            <div class="pf"><div class="pfl">Assigned Doctor</div><div class="pfv">Dr. Rajan Mehta</div></div>
+            <div class="pf"><div class="pfl">Member Since</div><div class="pfv">January 2026</div></div>
+            <div class="pf"><div class="pfl">Total Sessions</div><div class="pfv">12 sessions</div></div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+</div>
+
+<!-- ══════════════ DOCTOR DASHBOARD ══════════════ -->
+<div class="page" id="pg-doctor">
+  <nav>
+    <div class="brand"><div class="brand-icon">🎙️</div><span class="brand-name">Serenity Voice</span></div>
+    <div style="font-size:.8rem;color:var(--ink-l)">Dr. <strong id="drName">Rajan Mehta</strong> · Clinical Dashboard</div>
+  </nav>
+  <div class="dl">
+    <aside class="sb">
+      <div class="sb-lbl">Doctor</div>
+      <button class="si active" id="dn-ov" onclick="dSec('ov')"><span class="sic">📊</span>Overview</button>
+      <button class="si" id="dn-pat" onclick="dSec('pat')"><span class="sic">👥</span>My Patients</button>
+      <button class="si" id="dn-rep" onclick="dSec('rep')"><span class="sic">📋</span>Reports</button>
+      <button class="si" id="dn-dp" onclick="dSec('dp')"><span class="sic">👨‍⚕️</span>My Profile</button>
+      <div style="flex:1"></div>
+      <button class="si lo" onclick="doLogout()"><span class="sic">🚪</span>Logout</button>
+    </aside>
+    <main class="mc">
+
+      <!-- OVERVIEW -->
+      <div id="ds-ov">
+        <div class="ph_"><div class="pt" id="drOvTitle">Clinical Overview</div>
+        <div class="ps" id="drOvSub">Summary of patients under your care</div></div>
+        <div class="g4" style="margin-bottom:1.4rem" id="drStats"></div>
+        <div class="g2" style="margin-bottom:1.4rem">
+          <div class="card">
+            <div class="ct">📈 Patient Wellness Comparison</div>
+            <canvas id="drCompareCh" height="200"></canvas>
+          </div>
+          <div class="card">
+            <div class="ct">🎭 Emotion Distribution</div>
+            <canvas id="drEmoCh" height="200"></canvas>
+          </div>
+        </div>
+        <div class="card">
+          <div class="ct">🚨 Patients Needing Attention</div>
+          <div id="drAlerts"></div>
+        </div>
+      </div>
+
+      <!-- PATIENTS -->
+      <div id="ds-pat" style="display:none">
+        <div class="ph_"><div class="pt">My Patients</div>
+        <div class="ps">Click a patient to view detailed analysis</div></div>
+        <div class="card" style="margin-bottom:1.4rem">
+          <div id="drPatList"></div>
+        </div>
+        <div id="drPatDetail" style="display:none">
+          <div class="card">
+            <div class="ct" id="detPtName">Patient Detail</div>
+            <div class="g2">
+              <div>
+                <canvas id="detCh" height="210"></canvas>
+                <div class="ebl" id="detEBars" style="margin-top:1.2rem"></div>
+              </div>
+              <div>
+                <div class="sdis">
+                  <div class="sring">
+                    <svg class="ssvg" viewBox="0 0 140 140">
+                      <circle class="sbg" cx="70" cy="70" r="65"/>
+                      <circle class="sfill" id="detRing" cx="70" cy="70" r="65" style="stroke:var(--sky)"/>
+                    </svg>
+                    <div class="sin">
+                      <div class="snum" id="detSnum" style="color:var(--sky)">--</div>
+                      <div class="smax">/100</div>
+                    </div>
+                  </div>
+                  <div class="slbl" id="detSlbl">–</div>
+                </div>
+                <div class="card" style="margin-top:.8rem;padding:1.2rem">
+                  <div class="ct" style="font-size:.85rem">📝 Doctor's Note</div>
+                  <textarea class="note-area" id="detNote" placeholder="Add clinical observation…"></textarea>
+                  <button class="btn-p" style="margin-top:.7rem;font-size:.8rem;padding:.6rem 1.2rem"
+                    onclick="saveNote()">Save Note</button>
+                </div>
+                <div class="card" style="margin-top:.8rem;padding:1.2rem;max-height:220px;overflow-y:auto">
+                  <div class="ct" style="font-size:.85rem">🕒 Session History</div>
+                  <table class="ht" id="detHistTb">
+                    <thead><tr><th>Date</th><th>Emotion</th><th>Score</th><th>Risk</th></tr></thead>
+                    <tbody id="detHistBody"></tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- REPORTS -->
+      <div id="ds-rep" style="display:none">
+        <div class="ph_"><div class="pt">Session Reports</div>
+        <div class="ps">All patient sessions across your practice</div></div>
+        <div class="card">
+          <table class="ht">
+            <thead><tr><th>Patient</th><th>Date</th><th>Emotion</th><th>Score</th><th>Risk</th></tr></thead>
+            <tbody id="drRepBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- DOCTOR PROFILE -->
+      <div id="ds-dp" style="display:none">
+        <div class="ph_"><div class="pt">Doctor Profile</div></div>
+        <div class="phc" id="drProfHdr">
+          <div class="pav">👨‍⚕️</div>
+          <div><div class="pnm" id="drProfName">Dr. Rajan Mehta</div>
+          <div class="pro" id="drProfRole">Clinical Psychologist · Serenity Voice Partner</div></div>
+        </div>
+        <div class="card">
+          <div class="ct">🏥 Professional Information</div>
+          <div class="pgrid" id="drProfGrid"></div>
+        </div>
+      </div>
+
+    </main>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+// ═══════════════════════════════════════
+// STATE
+// ═══════════════════════════════════════
+let currentUser = null, currentPatients = [], selectedPatientId = null;
+let charts = {}, recording = false, timerInt = null, timeLeft = 120;
+let mediaRecorder = null, audioChunks = [], audioBlob = null;
+
+const EMO_CLR = {
+  neutral:'#6b9bbf', calm:'#7c9e8f', happy:'#c9a84c', sad:'#8b9ecf',
+  angry:'#c97b7b', fearful:'#b87ab8', disgust:'#9e8a5a', surprised:'#4caf9a'
+};
+
+// ═══════════════════════════════════════
+// NAV
+// ═══════════════════════════════════════
+function show(id){
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  if(id === 'pg-signup') loadDoctorsDropdown();
+}
+
+async function loadDoctorsDropdown(){
+  // Hide doctor dropdown by default — show only if patient is selected
+  const role = document.getElementById('rp-patient').classList.contains('sel') ? 'patient' : 'doctor';
+  document.getElementById('su-doc-wrap').style.display = role === 'patient' ? 'block' : 'none';
+  
+  try {
+    const res = await fetch('/api/doctors');
+    const docs = await res.json();
+    const sel = document.getElementById('su-doctor');
+    sel.innerHTML = '<option value="">— Choose a doctor —</option>' +
+      docs.map(d => `<option value="${d.id}">Dr. ${d.full_name} · ${d.specialisation}</option>`).join('');
+  } catch(e){ console.error('Failed to load doctors', e); }
+}
+function selRole(r){
+  document.getElementById('rp-patient').classList.toggle('sel', r==='patient');
+  document.getElementById('rp-doctor').classList.toggle('sel', r==='doctor');
+  document.getElementById('su-doc-wrap').style.display = r==='patient' ? 'block' : 'none';
+  document.getElementById('su-doc-fields').style.display = r==='doctor' ? 'block' : 'none';
+}
+
+// ═══════════════════════════════════════
+// AUTH — calls Flask API
+// ═══════════════════════════════════════
+async function doLogin(){
+  const email = document.getElementById('liEmail').value.trim().toLowerCase();
+  const password = document.getElementById('liPass').value;
+  try {
+    const res = await fetch('/api/auth/login', {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({email, password})
+    });
+    const data = await res.json();
+    if (!res.ok){ document.getElementById('liErr').style.display = 'block'; return; }
+    document.getElementById('liErr').style.display = 'none';
+    currentUser = data;
+    if (data.role === 'patient'){ await loadPatientDash(); show('pg-patient'); }
+    else { await loadDoctorDash(); show('pg-doctor'); }
+    toast(`Welcome back, ${data.name}! 👋`);
+  } catch(e){ document.getElementById('liErr').style.display = 'block'; }
+}
+
+async function doSignup(){
+  const role = document.getElementById('rp-patient').classList.contains('sel') ? 'patient' : 'doctor';
+  const full_name       = document.getElementById('su-name').value.trim();
+  const age             = document.getElementById('su-age').value.trim();
+  const contact_number  = document.getElementById('su-contact').value.trim();
+  const email           = document.getElementById('su-email').value.trim().toLowerCase();
+  const password        = document.getElementById('su-pass').value;
+  const confirm         = document.getElementById('su-conf').value;
+  const doctor_id       = document.getElementById('su-doctor')?.value || null;
+  const specialisation  = document.getElementById('su-spec')?.value.trim() || '';
+  const hospital        = document.getElementById('su-hosp')?.value.trim() || '';
+  const experience_yrs  = document.getElementById('su-exp')?.value || 0;
+
+  if(!full_name || !email || !password){ toast('Please fill required fields ❌'); return; }
+  if(password !== confirm){ toast('Passwords do not match ❌'); return; }
+  if(role === 'patient' && !doctor_id){ toast('Please select a doctor ❌'); return; }
+  if(role === 'doctor' && !specialisation){ toast('Please enter your specialisation ❌'); return; }
+
+  try {
+    const res = await fetch('/api/auth/signup', {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({ full_name, age, contact_number, email, password, role,
+        doctor_id: doctor_id ? parseInt(doctor_id) : null,
+        specialisation, hospital,
+        experience_yrs: parseInt(experience_yrs) || 0 })
+    });
+    const data = await res.json();
+    if(!res.ok){ toast(data.error || 'Signup failed ❌'); return; }
+    toast('Account created! Please sign in 🎉');
+    setTimeout(() => show('pg-login'), 1200);
+  } catch(e){ toast('Signup failed ❌'); }
+}
+async function doLogout(){
+  await fetch('/api/auth/logout', {method: 'POST'});
+  currentUser = null;
+  show('pg-land');
+  toast('Logged out. See you soon! 👋');
+}
+
+// ═══════════════════════════════════════
+// PATIENT DASHBOARD — calls Flask API
+// ═══════════════════════════════════════
+async function loadPatientDash(){
+  // Reset result panel for new/switching user
+  document.getElementById('rp').classList.remove('show');
+  document.getElementById('snum').textContent = '--';
+  document.getElementById('slbl').textContent = '-';
+  document.getElementById('sadv').textContent = '';
+  document.getElementById('eBars').innerHTML = '';
+  document.getElementById('sr').style.strokeDashoffset = 2 * Math.PI * 65;
+  document.getElementById('tdisp').textContent = '2:00';
+  document.getElementById('recLbl').textContent = 'Ready to Record';
+
+  // Reset stats cards to 0
+  document.getElementById('ps-total').textContent = '0';
+  document.getElementById('ps-avg').textContent = '0';
+  document.getElementById('ps-streak').textContent = '0';
+  document.getElementById('ps-topemo').textContent = '—';
+
+  // Fetch real user data from DB
+  const res = await fetch('/api/me');
+  const user = await res.json();
+  currentUser = user;
+  document.getElementById('ptGreet').textContent = user.full_name;
+
+  // Profile section
+  document.querySelector('#ps-prof .pnm')
+    ? document.querySelector('.pnm').textContent = user.full_name : null;
+  renderProfile(user);
+
+  await loadPatientHistory();
+  setTimeout(renderTrend, 120);
+}
+
+function renderProfile(user){
+  const sinceDate = user.created_at
+    ? new Date(user.created_at).toLocaleDateString('en-US',{month:'long',year:'numeric'})
+    : '—';
+  const doctor = user.assigned_doctor ? user.assigned_doctor.full_name : 'Not assigned';
+
+  document.querySelector('.phc .pnm').textContent = user.full_name;
+  document.querySelector('.phc .pro').textContent = 'Patient Account · Serenity Voice';
+  document.querySelector('#ps-prof .pgrid').innerHTML = `
+    <div class="pf"><div class="pfl">Email</div><div class="pfv">${user.email}</div></div>
+    <div class="pf"><div class="pfl">Age</div><div class="pfv">${user.age || '—'} years</div></div>
+    <div class="pf"><div class="pfl">Contact</div><div class="pfv">${user.contact_number || '—'}</div></div>
+    <div class="pf"><div class="pfl">Assigned Doctor</div><div class="pfv">${doctor}</div></div>
+    <div class="pf"><div class="pfl">Member Since</div><div class="pfv">${sinceDate}</div></div>
+    <div class="pf"><div class="pfl">Total Sessions</div><div class="pfv" id="ps-total-prof">—</div></div>`;
+}
+
+async function loadPatientHistory(){
+  try {
+    const res = await fetch('/api/patient/history');
+    const rows = await res.json();
+
+    // Stats
+   document.getElementById('ps-total').textContent = rows.length;
+if(rows.length){
+  const avg = (rows.reduce((a,r) => a + r.wellness_score, 0) / rows.length).toFixed(0);
+  document.getElementById('ps-avg').textContent = avg;
+
+  // Top emotion
+  const emoCounts = {};
+  rows.forEach(r => emoCounts[r.predicted_emotion] = (emoCounts[r.predicted_emotion]||0)+1);
+  const topEmo = Object.entries(emoCounts).sort((a,b)=>b[1]-a[1])[0][0];
+  document.getElementById('ps-topemo').textContent = topEmo.charAt(0).toUpperCase()+topEmo.slice(1);
+
+  // Day streak — count consecutive days with sessions
+  const days = [...new Set(rows.map(r => r.recorded_at.split('·')[0].trim()))];
+  document.getElementById('ps-streak').textContent = days.length;
+} else {
+  document.getElementById('ps-avg').textContent = '0';
+  document.getElementById('ps-streak').textContent = '0';
+  document.getElementById('ps-topemo').textContent = '—';
+}
+    const totalEl = document.getElementById('ps-total-prof');
+    if(totalEl) totalEl.textContent = rows.length + ' sessions';
+
+    // History table
+    document.getElementById('ptHistBody').innerHTML = rows.map(h => `
+      <tr>
+        <td>${h.recorded_at}</td>
+        <td style="text-transform:capitalize">${h.predicted_emotion}</td>
+        <td><strong style="color:${sc(h.wellness_score)}">${h.wellness_score}</strong>/100</td>
+        <td><span class="badge ${br(h.risk_level)}">${h.risk_level}</span></td>
+        <td>${h.duration_secs ? Math.round(h.duration_secs)+'s' : '—'}</td>
+      </tr>`).join('');
+
+    // Trend chart data
+    const last7 = rows.slice(0, 7).reverse();
+    window._trendData = {
+      labels: last7.map(r => r.recorded_at.split('·')[0].trim()),
+      scores: last7.map(r => r.wellness_score)
+    };
+    renderTrend();
+  } catch(e){ console.error('History load failed', e); }
+}
+
+function pSec(s){
+  ['rec','hist','prof'].forEach(x => {
+    document.getElementById('ps-'+x).style.display = x === s ? 'block' : 'none';
+    document.getElementById('pn-'+x).classList.toggle('active', x === s);
+  });
+  if(s === 'rec') setTimeout(renderTrend, 120);
+}
+
+function renderTrend(){
+  const ctx = document.getElementById('trendCh'); if(!ctx) return;
+  if(charts.trend) charts.trend.destroy();
+  const td = window._trendData || {labels:[], scores:[]};
+  charts.trend = new Chart(ctx, {type:'line', data:{
+    labels: td.labels,
+    datasets:[{label:'Wellness Score', data: td.scores, fill:true,
+      tension:.42, borderColor:'#4a7a6b', backgroundColor:'rgba(124,158,143,.1)',
+      pointBackgroundColor:'#4a7a6b', pointRadius:5}]
+  }, options:{responsive:true, plugins:{legend:{display:false}},
+    scales:{y:{min:0,max:100, grid:{color:'rgba(0,0,0,.04)'}}, x:{grid:{display:false}}}}});
+}
+
+// ═══════════════════════════════════════
+// RECORDING — real mic + API
+// ═══════════════════════════════════════
+(function buildWave(){
+  const v = document.getElementById('wviz');
+  for(let i=0;i<34;i++){
+    const b = document.createElement('div'); b.className='wb';
+    b.style.animationDelay=`${(i*.048).toFixed(2)}s`;
+    b.style.animationDuration=`${.38+Math.random()*.5}s`;
+    v.appendChild(b);
+  }
+})();
+
+function toggleRec(){ if(!recording) startRec(); }
+
+async function startRec(){
+  try {
+    const stream = await navigator.mediaDevices.getUserMedia({audio:true});
+    mediaRecorder = new MediaRecorder(stream);
+    audioChunks = [];
+    mediaRecorder.ondataavailable = e => audioChunks.push(e.data);
+    mediaRecorder.start();
+    recording = true; timeLeft = 120;
+    document.getElementById('micBtn').classList.add('rec');
+    document.getElementById('micBtn').textContent = '⏺';
+    document.getElementById('wviz').classList.add('on');
+    document.getElementById('recLbl').textContent = 'Recording…';
+    document.getElementById('stopWrap').style.display = 'block';
+    document.getElementById('rp').classList.remove('show');
+    timerInt = setInterval(() => {
+      timeLeft--;
+      document.getElementById('tdisp').textContent =
+        `${Math.floor(timeLeft/60)}:${String(timeLeft%60).padStart(2,'0')}`;
+      if(timeLeft <= 0) stopRec();
+    }, 1000);
+  } catch(e){ toast('Microphone access denied ❌'); }
+}
+
+async function stopRec(){
+  clearInterval(timerInt); recording = false;
+  document.getElementById('micBtn').classList.remove('rec');
+  document.getElementById('micBtn').textContent = '🎙️';
+  document.getElementById('wviz').classList.remove('on');
+  document.getElementById('recLbl').textContent = 'Analysing…';
+  document.getElementById('tdisp').textContent = '2:00';
+  document.getElementById('stopWrap').style.display = 'none';
+
+  mediaRecorder.stop();
+  mediaRecorder.onstop = async () => {
+    audioBlob = new Blob(audioChunks, {type:'audio/wav'});
+    const duration = 120 - timeLeft;
+    const form = new FormData();
+    form.append('audio', audioBlob, 'recording.wav');
+    form.append('duration', duration);
+    try {
+      const res = await fetch('/api/predict', {method:'POST', body: form});
+      const data = await res.json();
+      if(!res.ok){ toast(data.error || 'Analysis failed ❌'); return; }
+      showResult(data);
+      await loadPatientHistory(); // refresh stats + history
+    } catch(e){ toast('Analysis failed ❌'); document.getElementById('recLbl').textContent='Ready to Record'; }
+  };
+}
+
+function showResult(data){
+  document.getElementById('recLbl').textContent = 'Ready to Record';
+  const score = data.wellness_score;
+  const emos = data.all_probabilities || {};
+  const c = 2*Math.PI*65; const off = c-(score/100)*c;
+  const ring = document.getElementById('sr');
+  ring.style.strokeDasharray = c; ring.style.strokeDashoffset = c; ring.style.stroke = sc(score);
+  setTimeout(() => ring.style.strokeDashoffset = off, 80);
+  document.getElementById('snum').textContent = score;
+  document.getElementById('snum').style.color = sc(score);
+  document.getElementById('slbl').textContent = data.emotion;
+  document.getElementById('sadv').textContent = data.advice || '';
+  document.getElementById('eBars').innerHTML = Object.entries(emos)
+    .sort((a,b) => b[1]-a[1])
+    .map(([e,p]) => `
+      <div class="ebi"><span class="ebn">${e}</span>
+      <div class="ebt"><div class="ebf" style="width:${p}%;background:${EMO_CLR[e]||'#7c9e8f'}"></div></div>
+      <span class="ebp" style="color:${EMO_CLR[e]||'#7c9e8f'}">${p}%</span></div>`).join('');
+  document.getElementById('rp').classList.add('show');
+  toast(`Analysis complete · Score: ${score}/100`);
+}
+
+// ═══════════════════════════════════════
+// DOCTOR DASHBOARD — calls Flask API
+// ═══════════════════════════════════════
+async function loadDoctorDash(){
+  const res = await fetch('/api/me');
+  const user = await res.json();
+  currentUser = user;
+  document.getElementById('drName').textContent = user.full_name;
+
+  // Doctor profile
+  const dp = user.doctor_profile || {};
+  document.getElementById('drProfName').textContent = 'Dr. ' + user.full_name;
+  document.getElementById('drProfRole').textContent = (dp.specialisation||'Doctor') + ' · Serenity Voice Partner';
+  document.getElementById('drProfGrid').innerHTML = `
+  <div class="pf"><div class="pfl">Email</div><div class="pfv">${user.email}</div></div>
+  <div class="pf"><div class="pfl">Specialisation</div><div class="pfv">${dp.specialisation||'—'}</div></div>
+  <div class="pf"><div class="pfl">Contact</div><div class="pfv">${user.contact_number||'—'}</div></div>
+  <div class="pf"><div class="pfl">Hospital / Clinic</div><div class="pfv">${dp.hospital||'—'}</div></div>
+  <div class="pf"><div class="pfl">Experience</div><div class="pfv">${dp.experience_yrs||'—'} years</div></div>
+  <div class="pf"><div class="pfl">Patients Under Care</div><div class="pfv">${currentPatients.length} Active</div></div>`;
+
+  await loadDoctorPatients();
+}
+
+async function loadDoctorPatients(){
+  try {
+    const res = await fetch('/api/doctor/patients');
+    currentPatients = await res.json();
+    renderDrStats();
+    setTimeout(() => { renderDrCompare(); renderDrEmo(); renderDrAlerts(); renderDrPatList(); }, 120);
+    await loadDrReports();
+  } catch(e){ console.error('Doctor patients load failed', e); }
+}
+
+function dSec(s){
+  ['ov','pat','rep','dp'].forEach(x => {
+    document.getElementById('ds-'+x).style.display = x === s ? 'block' : 'none';
+    document.getElementById('dn-'+x).classList.toggle('active', x === s);
+  });
+  if(s === 'ov') setTimeout(() => { renderDrCompare(); renderDrEmo(); }, 100);
+}
+
+function renderDrStats(){
+  const high = currentPatients.filter(p => p.last_risk === 'High').length;
+  const avg = currentPatients.length
+    ? (currentPatients.reduce((a,p) => a + (p.last_score||0), 0) / currentPatients.length).toFixed(1)
+    : 0;
+  document.getElementById('drStats').innerHTML = `
+    <div class="sc_"><div class="sci">👥</div><div class="scv">${currentPatients.length}</div><div class="scl">Active Patients</div></div>
+    <div class="sc_"><div class="sci">🔴</div><div class="scv">${high}</div><div class="scl">High Risk</div></div>
+    <div class="sc_"><div class="sci">📊</div><div class="scv">${avg}</div><div class="scl">Avg Wellness Score</div></div>
+    <div class="sc_"><div class="sci">📅</div><div class="scv">${currentPatients.reduce((a,p)=>a+(p.total_sessions||0),0)}</div><div class="scl">Total Sessions</div></div>`;
+}
+
+function renderDrCompare(){
+  const ctx = document.getElementById('drCompareCh'); if(!ctx) return;
+  if(charts.dComp) charts.dComp.destroy();
+  charts.dComp = new Chart(ctx, {type:'bar', data:{
+    labels: currentPatients.map(p => p.full_name.split(' ')[0]),
+    datasets:[{label:'Latest Score', data: currentPatients.map(p => p.last_score||0),
+      backgroundColor: currentPatients.map(p => sc(p.last_score||0)+'bb'),
+      borderColor: currentPatients.map(p => sc(p.last_score||0)),
+      borderWidth:2, borderRadius:8}]
+  }, options:{responsive:true, plugins:{legend:{display:false}},
+    scales:{y:{min:0,max:100,grid:{color:'rgba(0,0,0,.04)'}},x:{grid:{display:false}}}}});
+}
+
+function renderDrEmo(){
+  const ctx = document.getElementById('drEmoCh'); if(!ctx) return;
+  if(charts.dEmo) charts.dEmo.destroy();
+  const agg = {};
+  currentPatients.forEach(p => {
+    if(p.last_emotion) agg[p.last_emotion] = (agg[p.last_emotion]||0) + 1;
+  });
+  const entries = Object.entries(agg).sort((a,b) => b[1]-a[1]);
+  charts.dEmo = new Chart(ctx, {type:'doughnut', data:{
+    labels: entries.map(e => e[0]),
+    datasets:[{data: entries.map(e => e[1]),
+      backgroundColor: entries.map(e => EMO_CLR[e[0]]||'#7c9e8f'), borderWidth:0}]
+  }, options:{responsive:true, cutout:'60%',
+    plugins:{legend:{position:'right',labels:{font:{family:'Nunito'},boxWidth:12}}}}});
+}
+
+function renderDrAlerts(){
+  const el = document.getElementById('drAlerts');
+  const flagged = currentPatients.filter(p => p.last_risk==='High' || p.last_risk==='Moderate');
+  if(!flagged.length){
+    el.innerHTML='<div style="padding:1.5rem;text-align:center;color:var(--ink-l);font-size:.85rem">✅ No patients currently flagged.</div>';
+    return;
+  }
+  el.innerHTML = flagged.map(p => `
+    <div class="pr" onclick="viewPt(${p.id})">
+      <div class="prav">👤</div>
+      <div class="prin"><div class="prnm">${p.full_name}</div>
+      <div class="prmt">Age ${p.age||'—'} · Last: ${p.last_emotion||'—'} · ${p.last_risk||'—'} risk</div></div>
+      <span class="badge ${br(p.last_risk)}">${p.last_risk||'—'}</span>
+      <div class="prscore" style="color:${sc(p.last_score||0)}">${p.last_score||'—'}</div>
+    </div>`).join('');
+}
+
+function renderDrPatList(){
+  const el = document.getElementById('drPatList');
+  el.innerHTML = currentPatients.map(p => `
+    <div class="pr" onclick="viewPt(${p.id})">
+      <div class="prav">👤</div>
+      <div class="prin"><div class="prnm">${p.full_name}</div>
+      <div class="prmt">Age ${p.age||'—'} · ${p.email} · Sessions: ${p.total_sessions||0}</div></div>
+      <span class="badge ${br(p.last_risk||'Low')}">${p.last_risk||'—'}</span>
+      <div class="prscore" style="color:${sc(p.last_score||0)}">${p.last_score||'—'}/100</div>
+    </div>`).join('');
+}
+
+async function viewPt(id){
+  const p = currentPatients.find(x => x.id === id); if(!p) return;
+  selectedPatientId = id;
+  document.getElementById('detPtName').textContent = `📈 ${p.full_name} — Analysis`;
+  const score = p.last_score || 0;
+  const c = 408, off = c-(score/100)*c;
+  const ring = document.getElementById('detRing');
+  ring.style.strokeDasharray = c; ring.style.strokeDashoffset = c; ring.style.stroke = sc(score);
+  setTimeout(() => ring.style.strokeDashoffset = off, 80);
+  document.getElementById('detSnum').textContent = score;
+  document.getElementById('detSnum').style.color = sc(score);
+  document.getElementById('detSlbl').textContent = (p.last_risk||'—') + ' Risk';
+
+  // Fetch full history from API
+  try {
+    const res = await fetch(`/api/doctor/patient/${id}/history`);
+    const hist = await res.json();
+
+    // Score trend chart
+    const last7 = hist.slice(0,7).reverse();
+    const ctx = document.getElementById('detCh');
+    if(charts.det) charts.det.destroy();
+    charts.det = new Chart(ctx, {type:'line', data:{
+      labels: last7.map(h => h.recorded_at.split('·')[0].trim()),
+      datasets:[{label:'Score', data: last7.map(h => h.wellness_score),
+        borderColor: sc(score), backgroundColor: sc(score)+'22',
+        fill:true, tension:.4, pointRadius:5, pointBackgroundColor: sc(score)}]
+    }, options:{responsive:true, plugins:{legend:{display:false}},
+      scales:{y:{min:0,max:100,grid:{color:'rgba(0,0,0,.04)'}},x:{grid:{display:false}}}}});
+
+    // Emotion bars from latest session
+    if(hist.length && hist[0].emotion_probabilities){
+      const emos = hist[0].emotion_probabilities;
+      const maxV = Math.max(...Object.values(emos));
+      document.getElementById('detEBars').innerHTML = Object.entries(emos)
+        .sort((a,b) => b[1]-a[1])
+        .map(([e,v]) => `
+          <div class="ebi"><span class="ebn">${e}</span>
+          <div class="ebt"><div class="ebf" style="width:${(v/maxV*100).toFixed(0)}%;background:${EMO_CLR[e]||'#7c9e8f'}"></div></div>
+          <span class="ebp" style="color:${EMO_CLR[e]||'#7c9e8f'}">${(v*100).toFixed(0)}%</span></div>`).join('');
+    }
+
+    // History table
+    document.getElementById('detHistBody').innerHTML = hist.map(h => `
+      <tr>
+        <td style="font-size:.75rem">${h.recorded_at}</td>
+        <td style="text-transform:capitalize;font-size:.78rem">${h.predicted_emotion}</td>
+        <td><strong style="color:${sc(h.wellness_score)}">${h.wellness_score}</strong></td>
+        <td><span class="badge ${br(h.risk_level)}">${h.risk_level}</span></td>
+      </tr>`).join('');
+
+    // Prefill doctor note from latest session
+    document.getElementById('detNote').value = hist[0]?.doctor_note || '';
+  } catch(e){ console.error('Patient detail load failed', e); }
+
+  document.getElementById('drPatDetail').style.display = 'block';
+  document.getElementById('drPatDetail').scrollIntoView({behavior:'smooth', block:'start'});
+}
+
+async function saveNote(){
+  const note = document.getElementById('detNote').value;
+  try {
+    const res = await fetch(`/api/doctor/patient/${selectedPatientId}/note`, {
+      method: 'POST',
+      headers: {'Content-Type':'application/json'},
+      body: JSON.stringify({note, session_id: null})
+    });
+    if(res.ok) toast('Note saved ✓');
+    else toast('Failed to save note ❌');
+  } catch(e){ toast('Failed to save note ❌'); }
+}
+
+async function loadDrReports(){
+  try {
+    const res = await fetch('/api/doctor/reports');
+    const rows = await res.json();
+    document.getElementById('drRepBody').innerHTML = rows.map(r => `
+      <tr>
+        <td><strong>${r.patient_name}</strong></td>
+        <td style="font-size:.8rem">${r.recorded_at}</td>
+        <td style="text-transform:capitalize">${r.predicted_emotion}</td>
+        <td><strong style="color:${sc(r.wellness_score)}">${r.wellness_score}</strong>/100</td>
+        <td><span class="badge ${br(r.risk_level)}">${r.risk_level}</span></td>
+      </tr>`).join('');
+  } catch(e){ console.error('Reports load failed', e); }
+}
+
+// ═══════════════════════════════════════
+// HELPERS
+// ═══════════════════════════════════════
+function sc(s){ return s>=70?'#4a7a6b':s>=50?'#c9a84c':'#c97b7b'; }
+function br(r){ return r==='Low'?'bl':r==='Moderate'?'bm':'bh'; }
+function toast(m){
+  const t = document.getElementById('toast');
+  t.textContent = m; t.classList.add('on');
+  setTimeout(() => t.classList.remove('on'), 3000);
+}
+</script>
+</body>
+</html>
